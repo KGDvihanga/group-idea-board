@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Group Idea Board</title>
+
+<style>
+
+body{
+font-family: 'Segoe UI', sans-serif;
+background: linear-gradient(135deg,#1e3c72,#2a5298);
+display:flex;
+justify-content:center;
+align-items:center;
+min-height:100vh;
+margin:0;
+color:white;
+}
+
+.container{
+width:600px;
+}
+
+h1{
+text-align:center;
+margin-bottom:10px;
+}
+
+.subtitle{
+text-align:center;
+color:#cbd5e1;
+margin-bottom:30px;
+}
+
+.input-area{
+display:flex;
+gap:10px;
+background:rgba(255,255,255,0.1);
+padding:15px;
+border-radius:12px;
+margin-bottom:25px;
+}
+
+input{
+flex:1;
+padding:10px;
+border:none;
+border-radius:8px;
+outline:none;
+}
+
+button{
+padding:10px 18px;
+border:none;
+border-radius:8px;
+background:linear-gradient(45deg,#36d1dc,#5b86e5);
+color:white;
+font-weight:bold;
+cursor:pointer;
+}
+
+.idea-card{
+background:rgba(255,255,255,0.08);
+padding:15px;
+border-radius:12px;
+margin-bottom:12px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
+
+.idea-text{
+font-size:16px;
+}
+
+.delete-btn{
+background:#ef4444;
+padding:5px 10px;
+border-radius:6px;
+cursor:pointer;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Group Idea Board</h1>
+<p class="subtitle">Share ideas with your team</p>
+
+<div class="input-area">
+<input id="ideaInput" placeholder="Enter your idea...">
+<button onclick="addIdea()">Post Idea</button>
+</div>
+
+<div id="ideaList"></div>
+
+</div>
+
+<script>
+
+function addIdea(){
+
+let input=document.getElementById("ideaInput")
+let list=document.getElementById("ideaList")
+
+if(input.value==="") return
+
+let card=document.createElement("div")
+card.className="idea-card"
+
+let text=document.createElement("span")
+text.className="idea-text"
+text.textContent=input.value
+
+let del=document.createElement("span")
+del.className="delete-btn"
+del.textContent="X"
+
+del.onclick=function(){
+card.remove()
+}
+
+card.appendChild(text)
+card.appendChild(del)
+
+list.appendChild(card)
+
+input.value=""
+
+}
+
+</script>
+
+</body>
+</html>
